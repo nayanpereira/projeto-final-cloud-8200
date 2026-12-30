@@ -1,0 +1,13 @@
+{
+  "aluno_id": "aluno-8200",
+  "device_id": "sensor-8200",
+  "processado_em_utc": "2026-12-30T17:28:39.926566+00:00",
+  "total_recebido": 7,
+  "validos_processados": 5,
+  "duplicados_ignorados": 1,
+  "invalidos_dlq": 1,
+  "temperatura_media_c": 28.83,
+  "temperatura_min_c": 18.26,
+  "temperatura_max_c": 38.42,
+  "umidade_media_pct": 46.0
+}

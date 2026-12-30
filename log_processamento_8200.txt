@@ -1,0 +1,22 @@
+[PROCESSADO #1] OK -> event_id=5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0 | temp=21.62C | umid=50.0% (ACK apos processar)
+[PROCESSADO #2] OK -> event_id=a18161ab-2301-4889-aa21-4c294de36c36 | temp=38.42C | umid=39.2% (ACK apos processar)
+[PROCESSADO #3] OK -> event_id=a303d123-ff06-4e8d-ad1a-5e799024217b | temp=34.03C | umid=69.4% (ACK apos processar)
+[PROCESSADO #4] OK -> event_id=67bbd6a3-08b6-4746-b014-e7456efabed7 | temp=31.82C | umid=40.9% (ACK apos processar)
+[PROCESSADO #5] OK -> event_id=c3b6027f-4c84-4705-874f-194256dfb444 | temp=18.26C | umid=30.7% (ACK apos processar)
+[DUPLICADO #6] Ignorado (idempotencia) -> event_id=5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0
+[DLQ #7] Evento INVALIDO isolado -> event_id=e2d4d213-25d4-484a-b8b8-6773ddc3e2b8 | temp=ERRO_SENSOR | umid=None
+
+[RESUMO FINAL]
+{
+  "aluno_id": "aluno-8200",
+  "device_id": "sensor-8200",
+  "processado_em_utc": "2026-12-30T17:28:39.926566+00:00",
+  "total_recebido": 7,
+  "validos_processados": 5,
+  "duplicados_ignorados": 1,
+  "invalidos_dlq": 1,
+  "temperatura_media_c": 28.83,
+  "temperatura_min_c": 18.26,
+  "temperatura_max_c": 38.42,
+  "umidade_media_pct": 46.0
+}

@@ -1,0 +1,132 @@
+=== 1. CURL -V HEALTH (200 OK) ===
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:8080...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:8080...
+* Connected to localhost (127.0.0.1) port 8080
+> GET /health HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Server: gunicorn
+< Date: Wed, 30 Dec 2026 17:29:07 GMT
+< Connection: close
+< Content-Type: application/json
+< Content-Length: 66
+< 
+{ [66 bytes data]
+100    66  100    66    0     0  10898      0 --:--:-- --:--:-- --:--:-- 13200
+* Closing connection
+{"aluno_id":"aluno-8200","device_id":"sensor-8200","status":"ok"}
+
+=== 2. CURL -V VALIDAR (400 BAD REQUEST) ===
+Note: Unnecessary use of -X or --request, POST is already inferred.
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:8080...
+* Immediate connect fail for ::1: Cannot assign requested address
+*   Trying 127.0.0.1:8080...
+* Connected to localhost (127.0.0.1) port 8080
+> POST /telemetria/validar HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> Content-Type: application/json
+> Content-Length: 69
+> 
+} [69 bytes data]
+< HTTP/1.1 400 BAD REQUEST
+< Server: gunicorn
+< Date: Wed, 30 Dec 2026 17:29:07 GMT
+< Connection: close
+< Content-Type: application/json
+< Content-Length: 65
+< 
+{ [65 bytes data]
+100   134  100    65  100    69  23905  25376 --:--:-- --:--:-- --:--:-- 67000
+* Closing connection
+{"erro":"Campos obrigatorios ausentes","faltantes":["event_id"]}
+
+=== 3. CURL -I TELEMETRIA RESUMO (200 OK) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   298  100   298    0     0   116k      0 --:--:-- --:--:-- --:--:--  145k
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 30 Dec 2026 17:29:07 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 298
+
+{"aluno_id":"aluno-8200","device_id":"sensor-8200","duplicados_ignorados":1,"invalidos_dlq":1,"processado_em_utc":"2026-12-30T17:28:39.926566+00:00","temperatura_max_c":38.42,"temperatura_media_c":28.83,"temperatura_min_c":18.26,"total_recebido":7,"umidade_media_pct":46.0,"validos_processados":5}
+
+=== 4. DOCKER WHOAMI (NAO-ROOT) ===
+appuser
+
+=== 5. DOCKER HISTORY ===
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+8a2ee033d658   6 seconds ago    CMD ["gunicorn" "-b" "0.0.0.0:8080" "app:app…   0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    EXPOSE 8080/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    USER appuser                                    0B        buildkit.dockerfile.v0
+<missing>      6 seconds ago    RUN /bin/sh -c chown -R appuser:appuser /app…   20.5kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    COPY resumo_telemetria_8200.json ./resumo_te…   12.3kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    COPY app.py . # buildkit                        12.3kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    RUN /bin/sh -c useradd -m -u 10001 appuser #…   69.6kB    buildkit.dockerfile.v0
+<missing>      7 seconds ago    RUN /bin/sh -c pip install --no-cache-dir -r…   22.9MB    buildkit.dockerfile.v0
+<missing>      12 seconds ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      12 seconds ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      11 days ago      CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      11 days ago      RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      11 days ago      RUN /bin/sh -c set -eux;   savedAptMark="$(a…   48.9MB    buildkit.dockerfile.v0
+<missing>      11 days ago      ENV PYTHON_SHA256=9120e0a653868f6e3698d36cdd…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago      ENV PYTHON_VERSION=3.11.18                      0B        buildkit.dockerfile.v0
+<missing>      11 days ago      ENV GPG_KEY=A035C8C19219BA821ECEA86B64E628F8…   0B        buildkit.dockerfile.v0
+<missing>      11 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      11 days ago      ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      11 days ago      ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      12 days ago      # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
+
+=== 6. LOG INGESTAO ===
+[INGESTAO #1] {"event_id": "5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.362993+00:00", "temperatura_c": 21.62, "umidade_pct": 50.0}
+[INGESTAO #2] {"event_id": "a18161ab-2301-4889-aa21-4c294de36c36", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.463230+00:00", "temperatura_c": 38.42, "umidade_pct": 39.2}
+[INGESTAO #3] {"event_id": "a303d123-ff06-4e8d-ad1a-5e799024217b", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.563511+00:00", "temperatura_c": 34.03, "umidade_pct": 69.4}
+[INGESTAO #4] {"event_id": "67bbd6a3-08b6-4746-b014-e7456efabed7", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.665518+00:00", "temperatura_c": 31.82, "umidade_pct": 40.9}
+[INGESTAO #5] {"event_id": "c3b6027f-4c84-4705-874f-194256dfb444", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.765745+00:00", "temperatura_c": 18.26, "umidade_pct": 30.7}
+[INGESTAO #6] {"event_id": "5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.362993+00:00", "temperatura_c": 21.62, "umidade_pct": 50.0}
+[INGESTAO #7] {"event_id": "e2d4d213-25d4-484a-b8b8-6773ddc3e2b8", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.866112+00:00", "temperatura_c": "ERRO_SENSOR", "umidade_pct": null}
+
+=== 7. LOG PROCESSAMENTO ===
+[PROCESSADO #1] OK -> event_id=5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0 | temp=21.62C | umid=50.0% (ACK apos processar)
+[PROCESSADO #2] OK -> event_id=a18161ab-2301-4889-aa21-4c294de36c36 | temp=38.42C | umid=39.2% (ACK apos processar)
+[PROCESSADO #3] OK -> event_id=a303d123-ff06-4e8d-ad1a-5e799024217b | temp=34.03C | umid=69.4% (ACK apos processar)
+[PROCESSADO #4] OK -> event_id=67bbd6a3-08b6-4746-b014-e7456efabed7 | temp=31.82C | umid=40.9% (ACK apos processar)
+[PROCESSADO #5] OK -> event_id=c3b6027f-4c84-4705-874f-194256dfb444 | temp=18.26C | umid=30.7% (ACK apos processar)
+[DUPLICADO #6] Ignorado (idempotencia) -> event_id=5bd4c0e3-e6be-4e32-8f9a-3b9a96b84fb0
+[DLQ #7] Evento INVALIDO isolado -> event_id=e2d4d213-25d4-484a-b8b8-6773ddc3e2b8 | temp=ERRO_SENSOR | umid=None
+
+[RESUMO FINAL]
+{
+  "aluno_id": "aluno-8200",
+  "device_id": "sensor-8200",
+  "processado_em_utc": "2026-12-30T17:28:39.926566+00:00",
+  "total_recebido": 7,
+  "validos_processados": 5,
+  "duplicados_ignorados": 1,
+  "invalidos_dlq": 1,
+  "temperatura_media_c": 28.83,
+  "temperatura_min_c": 18.26,
+  "temperatura_max_c": 38.42,
+  "umidade_media_pct": 46.0
+}
+
+=== 8. DLQ ===
+{"motivo": "payload_invalido", "evento": {"event_id": "e2d4d213-25d4-484a-b8b8-6773ddc3e2b8", "device_id": "sensor-8200", "timestamp": "2026-12-30T17:28:39.866112+00:00", "temperatura_c": "ERRO_SENSOR", "umidade_pct": null}}
